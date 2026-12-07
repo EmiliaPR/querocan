@@ -16,6 +16,9 @@ Resumo do fluxo (táboa completa en SPEC.md):
        │  └── EN_ESPERA ◀────┤ (as outras solicitudes do can esperan)
        ▼                     ▼
     REXEITADA / CANCELADA    CADUCADA (7 días) / CANCELADA → o can volve estar dispoñible
+
+Se o can se retira ou a protectora deixa de estar activa, todas as solicitudes activas
+do can pasan a CANCELADA (retirar_can e pechar_protectora).
 """
 
 from datetime import timedelta
@@ -248,6 +251,57 @@ def cancelar_aceptada(solicitude, actor):
     _liberar_can(solicitude, can, actor)
     transaction.on_commit(lambda: correos.solicitude_cancelada(solicitude, actor))
     return solicitude
+
+
+# ---------------------------------------------------------------------------------------
+# O can deixa de estar en adopción (retirado ou protectora desactivada)
+# ---------------------------------------------------------------------------------------
+
+
+def _pechar_activas_do_can(can, actor):
+    """Cancela as solicitudes activas dun can xa bloqueado e avisa a cada persoa."""
+    agora = timezone.now()
+    activas = (
+        Solicitude.objects.select_for_update()
+        .select_related("adoptante")
+        .filter(can=can, estado__in=Solicitude.ACTIVAS)
+    )
+    for solicitude in activas:
+        solicitude.can = can
+        solicitude.data_peche = agora
+        _cambiar(solicitude, Estado.CANCELADA, actor, ["data_peche"])
+        transaction.on_commit(lambda s=solicitude: correos.can_non_disponible(s))
+
+
+@transaction.atomic
+def retirar_can(can, actor):
+    """A protectora retira un can dispoñible: deixa de verse e péchanse as súas solicitudes."""
+    can = Can.objects.select_for_update().select_related("protectora").get(pk=can.pk)
+    if not (actor.es_protectora and can.protectora.usuario_id == actor.pk):
+        raise PermissionDenied("Só a protectora do can pode retiralo.")
+    if not can.pode_retirarse:
+        raise TransicionInvalida(f"{can.nome} ten unha adopción en curso e non se pode retirar.")
+    can.estado = Can.Estado.RETIRADO
+    can.save(update_fields=["estado", "data_actualizacion"])
+    _pechar_activas_do_can(can, actor)
+    return can
+
+
+@transaction.atomic
+def pechar_protectora(protectora, actor):
+    """A protectora deixa de estar activa: péchanse as adopcións en curso dos seus cans.
+
+    Os cans reservados volven estar dispoñibles para que, se a protectora se reactiva,
+    non queden bloqueados sen ningunha solicitude que os reserve.
+    """
+    cans = Can.objects.select_for_update().filter(
+        protectora=protectora, estado__in=[Can.Estado.DISPONIBLE, Can.Estado.RESERVADO]
+    )
+    for can in cans:
+        _pechar_activas_do_can(can, actor)
+        if can.estado == Can.Estado.RESERVADO:
+            can.estado = Can.Estado.DISPONIBLE
+            can.save(update_fields=["estado"])
 
 
 # ---------------------------------------------------------------------------------------

@@ -10,6 +10,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from adopcions import estados
 from contas.decoradores import require_protectora_activa
 
 from .forms import FormularioCan, FormularioFoto
@@ -59,14 +60,16 @@ def editar(request, pk):
 @require_protectora_activa
 @require_POST
 def retirar(request, pk):
-    """Retira un can dispoñible (deixa de verse). Non se pode se está reservado ou adoptado."""
+    """Retira un can dispoñible (deixa de verse). Non se pode se está reservado ou adoptado.
+
+    As solicitudes que estivesen pendentes péchanse e avísase a cada persoa.
+    """
     can = _can_da_protectora(request, pk)
-    if not can.pode_retirarse:
-        messages.error(request, f"{can.nome} ten unha adopción en curso e non se pode retirar.")
-    else:
-        can.estado = Can.Estado.RETIRADO
-        can.save(update_fields=["estado", "data_actualizacion"])
+    try:
+        estados.retirar_can(can, request.user)
         messages.success(request, f"Retiraches a {can.nome}.")
+    except estados.TransicionInvalida as erro:
+        messages.error(request, str(erro))
     return redirect("animais:protectora_cans")
 
 

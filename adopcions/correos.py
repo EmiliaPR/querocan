@@ -74,6 +74,15 @@ def solicitude_caducada(solicitude):
     )
 
 
+def can_non_disponible(solicitude):
+    _enviar(
+        f"solicitude para {solicitude.can.nome}",
+        f"{solicitude.can.nome} xa non está en adopción en QueroCan, así que pechamos a túa "
+        f"solicitude. Hai moitos máis cans esperando: {_url('animais:deck')}",
+        solicitude.adoptante.email,
+    )
+
+
 def can_adoptado(solicitude):
     _enviar(
         f"{solicitude.can.nome} xa atopou fogar",

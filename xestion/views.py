@@ -14,6 +14,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from adopcions import estados
 from adopcions.models import ItemChecklist, ModeloContrato, Solicitude
 from animais.models import Can
 from contas.decoradores import require_rol
@@ -82,10 +83,14 @@ def cambiar_estado_protectora(request, pk, accion):
     if accion not in novos_estados:
         return redirect("xestion:protectoras")
 
-    protectora.estado = novos_estados[accion]
-    if accion == "validar":
-        protectora.data_validacion = timezone.now()
-    protectora.save()
+    with transaction.atomic():
+        protectora.estado = novos_estados[accion]
+        if accion == "validar":
+            protectora.data_validacion = timezone.now()
+        protectora.save()
+        if not protectora.activa:
+            # Os seus cans deixan de verse: as adopcións en curso péchanse
+            estados.pechar_protectora(protectora, request.user)
     _avisar_protectora(protectora, accion)
     messages.success(request, f"{protectora.nome}: {protectora.get_estado_display().lower()}.")
     return redirect(destino_seguro(request, "volver") or "xestion:protectoras")
@@ -144,13 +149,15 @@ def cambiar_activo_usuario(request, pk):
     if usuario == request.user:
         messages.error(request, "Non podes desactivar a túa propia conta.")
     else:
-        usuario.is_active = not usuario.is_active
-        usuario.save(update_fields=["is_active"])
-        # Se é unha protectora, os seus cans deixan de verse ao desactivala
-        protectora = getattr(usuario, "protectora", None)
-        if protectora is not None and not usuario.is_active:
-            protectora.estado = Protectora.Estado.DESACTIVADA
-            protectora.save(update_fields=["estado"])
+        with transaction.atomic():
+            usuario.is_active = not usuario.is_active
+            usuario.save(update_fields=["is_active"])
+            # Se é unha protectora, os seus cans deixan de verse ao desactivala
+            protectora = getattr(usuario, "protectora", None)
+            if protectora is not None and not usuario.is_active:
+                protectora.estado = Protectora.Estado.DESACTIVADA
+                protectora.save(update_fields=["estado"])
+                estados.pechar_protectora(protectora, request.user)
         estado = "activada" if usuario.is_active else "desactivada"
         messages.success(request, f"Conta de {usuario.nome} {estado}.")
     return redirect(destino_seguro(request, "volver") or "xestion:usuarios")

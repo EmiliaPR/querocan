@@ -306,6 +306,111 @@ def test_data_limite(solicitude, protectora):
     assert estados.data_limite(solicitude) == solicitude.data_aceptacion + timedelta(days=7)
 
 
+# --- O can deixa de estar en adopción ------------------------------------------------
+
+
+def test_retirar_o_can_pecha_as_pendentes_e_avisa(
+    solicitude, outra_adoptante, can, protectora, mailoutbox, django_capture_on_commit_callbacks
+):
+    outra = estados.crear_solicitude(outra_adoptante, can)
+    mailoutbox.clear()
+    with django_capture_on_commit_callbacks(execute=True):
+        estados.retirar_can(can, protectora.usuario)
+    recargar(solicitude, outra, can)
+    assert can.estado == Can.Estado.RETIRADO
+    assert solicitude.estado == outra.estado == Estado.CANCELADA
+    assert solicitude.data_peche is not None
+    assert solicitude.historial.last().actor == protectora.usuario
+    destinatarios = sorted(m.to[0] for m in mailoutbox)
+    assert destinatarios == sorted([solicitude.adoptante.email, outra_adoptante.email])
+    assert "xa non está en adopción" in mailoutbox[0].body
+
+
+def test_retirar_o_can_non_toca_as_pechadas(solicitude, can, protectora):
+    estados.rexeitar(solicitude, protectora.usuario)
+    estados.retirar_can(can, protectora.usuario)
+    recargar(solicitude)
+    assert solicitude.estado == Estado.REXEITADA
+
+
+def test_a_persoa_pode_volver_solicitar_un_can_republicado(
+    solicitude, adoptante_con_perfil, can, protectora
+):
+    estados.retirar_can(can, protectora.usuario)
+    can.estado = Can.Estado.DISPONIBLE
+    can.save()
+    nova = estados.crear_solicitude(adoptante_con_perfil, can)
+    assert nova.estado == Estado.PENDENTE
+
+
+def test_non_se_retira_un_can_reservado(solicitude, can, protectora):
+    aceptada(solicitude, protectora)
+    with pytest.raises(estados.TransicionInvalida, match="adopción en curso"):
+        estados.retirar_can(can, protectora.usuario)
+    recargar(solicitude, can)
+    assert can.estado == Can.Estado.RESERVADO
+    assert solicitude.estado == Estado.ACEPTADA
+
+
+def test_outra_protectora_non_retira_o_can(can, crear_protectora):
+    with pytest.raises(PermissionDenied):
+        estados.retirar_can(can, crear_protectora().usuario)
+
+
+def test_pechar_protectora_cancela_todo_e_libera_os_cans(
+    solicitude,
+    outra_adoptante,
+    can,
+    crear_can,
+    protectora,
+    superadmin,
+    mailoutbox,
+    django_capture_on_commit_callbacks,
+):
+    en_espera = estados.crear_solicitude(outra_adoptante, can)
+    aceptada(solicitude, protectora)
+    outro_can = crear_can(nome="Bruno")
+    pendente = estados.crear_solicitude(outra_adoptante, outro_can)
+    mailoutbox.clear()
+    with django_capture_on_commit_callbacks(execute=True):
+        estados.pechar_protectora(protectora, superadmin)
+    recargar(solicitude, en_espera, pendente, can, outro_can)
+    assert solicitude.estado == en_espera.estado == pendente.estado == Estado.CANCELADA
+    assert can.estado == outro_can.estado == Can.Estado.DISPONIBLE
+    assert len(mailoutbox) == 3
+
+
+def test_pechar_protectora_non_toca_as_adopcions_completadas(
+    solicitude, can, protectora, superadmin, datos_adopcion
+):
+    from adopcions import contrato
+
+    aceptada(solicitude, protectora)
+    estados.completar_checklist(solicitude, solicitude.adoptante)
+    datos = {
+        "nome": "Ana",
+        "nif": "12345678Z",
+        "enderezo": "Rúa 1",
+        "telefono": "600000000",
+        "email": "ana@exemplo.gal",
+    }
+    contrato.aceptar(solicitude, solicitude.adoptante, datos)
+    estados.pechar_protectora(protectora, superadmin)
+    recargar(solicitude, can)
+    assert solicitude.estado == Estado.COMPLETADA
+    assert can.estado == Can.Estado.ADOPTADO
+
+
+def test_tras_pechar_a_protectora_non_se_pode_completar_a_adopcion(
+    solicitude, protectora, superadmin
+):
+    aceptada(solicitude, protectora)
+    estados.completar_checklist(solicitude, solicitude.adoptante)
+    estados.pechar_protectora(protectora, superadmin)
+    with pytest.raises(estados.TransicionInvalida):
+        estados.completar_adopcion(solicitude, solicitude.adoptante)
+
+
 # --- Desfacer e descartes -------------------------------------------------------------
 
 

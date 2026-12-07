@@ -255,3 +255,20 @@ def test_maximo_seis_fotos(client, protectora, crear_can):
 
 def test_sen_fotos_non_hai_principal(crear_can):
     assert crear_can().foto_principal is None
+
+
+def test_retirar_un_can_pecha_as_solicitudes_pendentes(
+    client, protectora, crear_can, adoptante_con_perfil
+):
+    from adopcions import estados
+    from adopcions.models import Solicitude
+
+    can = crear_can()
+    solicitude = estados.crear_solicitude(adoptante_con_perfil, can)
+    client.force_login(protectora.usuario)
+    client.post(reverse("animais:protectora_can_retirar", args=[can.pk]))
+    solicitude.refresh_from_db()
+    assert solicitude.estado == Solicitude.Estado.CANCELADA
+    client.force_login(adoptante_con_perfil)
+    html = client.get(reverse("adopcions:minas_solicitudes")).content.decode()
+    assert "Cancelada" in html

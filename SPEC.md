@@ -85,6 +85,8 @@ cancelación); calquera → `RETIRADO` (pola protectora, se non hai solicitude `
 | `ACEPTADA` + checklist | adoptante acepta contrato | `COMPLETADA` | can → `ADOPTADO`; `EN_ESPERA` do can → `REXEITADA` |
 | `ACEPTADA` | pasan 7 días | `CADUCADA` | can → `DISPONIBLE`; `EN_ESPERA` → `PENDENTE` |
 | `ACEPTADA` | protectora ou adoptante cancela | `CANCELADA` | can → `DISPONIBLE`; `EN_ESPERA` → `PENDENTE` |
+| `PENDENTE` | protectora retira o can | `CANCELADA` | can → `RETIRADO`; aviso por correo á persoa |
+| `PENDENTE` / `EN_ESPERA` / `ACEPTADA` | superadmin desactiva ou rexeita a protectora | `CANCELADA` | can `RESERVADO` → `DISPONIBLE`; aviso por correo á persoa |
 
 - Toda transición pasa por **un único módulo** (`adopcions/estados.py`) dentro dunha transacción
   (`transaction.atomic` + `select_for_update` sobre o can). As vistas nunca cambian `estado` directamente.

@@ -268,6 +268,61 @@ def test_editar_o_contrato_crea_unha_version_nova_sen_tocar_as_aceptadas(
     assert "v2" in client.get(reverse("xestion:contrato")).content.decode()
 
 
+@pytest.fixture
+def adopcion_en_curso(protectora, crear_can, crear_usuario, crear_perfil):
+    """Un can reservado cunha solicitude aceptada e outra en espera."""
+    persoas = []
+    for _ in range(2):
+        persoa = crear_usuario()
+        crear_perfil(persoa)
+        persoas.append(persoa)
+    can = crear_can()
+    aceptada = estados.crear_solicitude(persoas[0], can)
+    en_espera = estados.crear_solicitude(persoas[1], can)
+    estados.aceptar(aceptada, protectora.usuario)
+    return can, aceptada, en_espera
+
+
+def _comprobar_pechada(can, *solicitudes):
+    from adopcions.models import Solicitude
+    from animais.models import Can
+
+    can.refresh_from_db()
+    assert can.estado == Can.Estado.DISPONIBLE
+    for solicitude in solicitudes:
+        solicitude.refresh_from_db()
+        assert solicitude.estado == Solicitude.Estado.CANCELADA
+
+
+@pytest.mark.parametrize("accion", ["desactivar", "rexeitar"])
+def test_desactivar_a_protectora_pecha_as_adopcions_en_curso(
+    client, superadmin, protectora, adopcion_en_curso, accion
+):
+    client.force_login(superadmin)
+    client.post(reverse("xestion:cambiar_estado_protectora", args=[protectora.pk, accion]))
+    _comprobar_pechada(*adopcion_en_curso)
+
+
+def test_desactivar_a_conta_da_protectora_pecha_as_adopcions_en_curso(
+    client, superadmin, protectora, adopcion_en_curso
+):
+    client.force_login(superadmin)
+    client.post(reverse("xestion:cambiar_activo_usuario", args=[protectora.usuario.pk]))
+    _comprobar_pechada(*adopcion_en_curso)
+
+
+def test_reactivar_a_protectora_non_toca_as_solicitudes(
+    client, superadmin, protectora, adopcion_en_curso
+):
+    from adopcions.models import Solicitude
+
+    _, aceptada, _ = adopcion_en_curso
+    client.force_login(superadmin)
+    client.post(reverse("xestion:cambiar_estado_protectora", args=[protectora.pk, "reactivar"]))
+    aceptada.refresh_from_db()
+    assert aceptada.estado == Solicitude.Estado.ACEPTADA
+
+
 @pytest.mark.parametrize(
     ("ruta", "args", "por_defecto"),
     [
