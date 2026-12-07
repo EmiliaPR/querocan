@@ -12,7 +12,6 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.text import slugify
 from django.views.decorators.http import require_POST
 
@@ -20,6 +19,7 @@ from animais.api import CLAVE_CAN_PENDENTE
 from animais.models import Can
 from contas.decoradores import require_rol
 from contas.models import Usuario
+from querocan.redireccions import destino_seguro
 
 from . import contrato as contrato_mod
 from . import estados
@@ -60,10 +60,7 @@ def solicitar(request, pk):
     redireccion = _crear_e_avisar(request, can)
     if redireccion:
         return redireccion
-    volver = request.POST.get("volver")
-    if volver and url_has_allowed_host_and_scheme(volver, allowed_hosts={request.get_host()}):
-        return redirect(volver)
-    return redirect("adopcions:minas_solicitudes")
+    return redirect(destino_seguro(request, "volver") or "adopcions:minas_solicitudes")
 
 
 @so_adoptante

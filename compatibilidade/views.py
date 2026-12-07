@@ -7,11 +7,11 @@ cando a persoa crea a conta ou entra (ver compatibilidade/perfil.py).
 
 from django.contrib import messages
 from django.shortcuts import redirect, render
-from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from animais.api import CLAVE_CAN_PENDENTE
 from animais.consultas import cans_avaliados
+from querocan.redireccions import destino_seguro
 
 from . import perfil as almacen
 from .forms import FormularioLocalizacion, FormularioTest
@@ -62,7 +62,4 @@ def localizacion(request):
     else:
         messages.error(request, "Non puidemos gardar a localización. Escolle o teu concello.")
 
-    volver = request.POST.get("volver", "/")
-    if not url_has_allowed_host_and_scheme(volver, allowed_hosts={request.get_host()}):
-        volver = "/"
-    return redirect(volver)
+    return redirect(destino_seguro(request, "volver") or "/")

@@ -266,3 +266,19 @@ def test_editar_o_contrato_crea_unha_version_nova_sen_tocar_as_aceptadas(
     assert aceptacion.modelo.version == 1
     assert aceptacion.hash_sha256 == hash_orixinal
     assert "v2" in client.get(reverse("xestion:contrato")).content.decode()
+
+
+@pytest.mark.parametrize(
+    ("ruta", "args", "por_defecto"),
+    [
+        ("xestion:cambiar_estado_protectora", "validar", "xestion:protectoras"),
+        ("xestion:cambiar_activo_usuario", None, "xestion:usuarios"),
+    ],
+)
+def test_o_panel_non_redirixe_fora(client, superadmin, crear_protectora, ruta, args, por_defecto):
+    protectora = crear_protectora(estado=Protectora.Estado.PENDENTE_VALIDACION)
+    pk = protectora.pk if args else protectora.usuario.pk
+    client.force_login(superadmin)
+    url = reverse(ruta, args=[pk, args] if args else [pk])
+    resposta = client.post(url, {"volver": "https://malicioso.example/"})
+    assert resposta.url == reverse(por_defecto)

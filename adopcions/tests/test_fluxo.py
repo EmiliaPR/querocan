@@ -397,3 +397,12 @@ def _fluxo_completo(client, protectora, crear_can):
         "aceptada",
         "completada",
     ]
+
+
+def test_a_accion_da_protectora_non_redirixe_fora(client, protectora, solicitude):
+    client.force_login(protectora.usuario)
+    url = reverse("adopcions:protectora_accion", args=[solicitude.pk, "rexeitar"])
+    resposta = client.post(url, {"volver": "https://malicioso.example/"})
+    assert resposta.url == reverse("adopcions:protectora_solicitudes")
+    resposta = client.post(url, {"volver": "/protectora/solicitudes/?estado=todas"})
+    assert resposta.url == "/protectora/solicitudes/?estado=todas"

@@ -19,6 +19,7 @@ from animais.models import Can
 from contas.decoradores import require_rol
 from contas.models import Protectora, Usuario
 from contido.models import Enlace, Testemuno
+from querocan.redireccions import destino_seguro
 
 from . import metricas
 from .forms import (
@@ -87,7 +88,7 @@ def cambiar_estado_protectora(request, pk, accion):
     protectora.save()
     _avisar_protectora(protectora, accion)
     messages.success(request, f"{protectora.nome}: {protectora.get_estado_display().lower()}.")
-    return redirect(request.POST.get("volver") or "xestion:protectoras")
+    return redirect(destino_seguro(request, "volver") or "xestion:protectoras")
 
 
 def _avisar_protectora(protectora, accion):
@@ -152,7 +153,7 @@ def cambiar_activo_usuario(request, pk):
             protectora.save(update_fields=["estado"])
         estado = "activada" if usuario.is_active else "desactivada"
         messages.success(request, f"Conta de {usuario.nome} {estado}.")
-    return redirect(request.POST.get("volver") or "xestion:usuarios")
+    return redirect(destino_seguro(request, "volver") or "xestion:usuarios")
 
 
 # ---------------------------------------------------------------------------------------

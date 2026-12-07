@@ -13,6 +13,7 @@ from django.views.decorators.http import require_POST
 
 from compatibilidade.calculo import calcular
 from contas.decoradores import require_protectora_activa
+from querocan.redireccions import destino_seguro
 
 from . import estados
 from .models import Solicitude
@@ -99,4 +100,4 @@ def accion(request, pk, nome):
         )
     except estados.TransicionInvalida as erro:
         messages.error(request, str(erro))
-    return redirect(request.POST.get("volver") or "adopcions:protectora_solicitudes")
+    return redirect(destino_seguro(request, "volver") or "adopcions:protectora_solicitudes")

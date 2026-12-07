@@ -8,7 +8,8 @@ from django.contrib.auth import views as auth_views
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
-from django.utils.http import url_has_allowed_host_and_scheme
+
+from querocan.redireccions import destino_seguro
 
 from .decoradores import require_rol
 from .forms import FormularioEntrada, FormularioProtectora, FormularioRexistro
@@ -26,12 +27,7 @@ def destino_tras_entrar(usuario):
 
 def _seguinte_seguro(request):
     """Devolve o parámetro ?next= só se apunta a este mesmo sitio (evita redireccións abertas)."""
-    seguinte = request.POST.get("next") or request.GET.get("next")
-    if seguinte and url_has_allowed_host_and_scheme(
-        seguinte, allowed_hosts={request.get_host()}, require_https=request.is_secure()
-    ):
-        return seguinte
-    return None
+    return destino_seguro(request, "next")
 
 
 class Entrar(auth_views.LoginView):
