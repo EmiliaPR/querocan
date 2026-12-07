@@ -3,7 +3,7 @@
   <div class="deck__pila" data-deck-pila></div>
 
   <div class="deck__baleiro caixa" data-deck-baleiro hidden>
-    <h2>Non quedan máis cans</h2>
+    <h2 tabindex="-1">Non quedan máis cans</h2>
     <p class="texto-secundario">Proba a cambiar os filtros ou volve máis tarde: as protectoras publican cans novos a miúdo.</p>
     <p><a class="boton boton--contorno" href="{% url 'animais:listado' %}">Ver todos os cans</a></p>
   </div>
@@ -22,7 +22,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
     </button>
   </div>
-  <p class="deck__axuda"><kbd>←</kbd> Non é para min · <kbd>→</kbd> Gústame · <kbd>↑</kbd> Ver ficha · <kbd>Z</kbd> Desfacer</p>
+  <p class="deck__axuda">Coa tarxeta seleccionada: <kbd>←</kbd> Non é para min · <kbd>→</kbd> Gústame · <kbd>↑</kbd> Ver ficha · <kbd>Z</kbd> Desfacer</p>
 
   {# Os lectores de pantalla anuncian aquí cada decisión #}
   <p class="so-lectores" data-deck-anuncio role="status" aria-live="polite"></p>

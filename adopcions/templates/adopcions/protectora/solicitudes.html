@@ -29,7 +29,7 @@
     {% for fila in filas %}{% with s=fila.solicitude %}
     <li class="caixa solicitude">
       <div class="solicitude__cabeceira">
-        {% if fila.resultado %}<p class="porcentaxe" aria-label="{{ fila.resultado.porcentaxe }} % de compatibilidade">{{ fila.resultado.porcentaxe }}%</p>{% endif %}
+        {% if fila.resultado %}<p class="porcentaxe"><span aria-hidden="true">{{ fila.resultado.porcentaxe }}%</span><span class="so-lectores">{{ fila.resultado.porcentaxe }} % de compatibilidade</span></p>{% endif %}
         <div class="pila solicitude__quen">
           <h2 class="solicitude__titulo">{{ s.adoptante.nome }} → {{ s.can.nome }}</h2>
           <p class="texto-secundario">Solicitada o {{ s.data_creacion|date:"j \d\e F"|lower }}{% if fila.outras_activas %} · ten outras {{ fila.outras_activas }} solicitude{{ fila.outras_activas|pluralize:"s" }} activa{{ fila.outras_activas|pluralize:"s" }}{% endif %}</p>

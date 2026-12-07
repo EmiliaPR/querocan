@@ -6,7 +6,7 @@
 <div class="contedor seccion seccion--estreita">
   <p class="texto-secundario">Paso 2 de 2 · Adopción de {{ solicitude.can.nome }}</p>
   <h1>Contrato de adopción</h1>
-  <div class="caixa contrato-texto" tabindex="0" aria-label="Texto do contrato">{{ previa|linebreaks }}</div>
+  <div class="caixa contrato-texto" tabindex="0" role="region" aria-label="Texto do contrato">{{ previa|linebreaks }}</div>
   <form method="post" class="caixa formulario" novalidate>
     {% csrf_token %}
     <h2>Datos da persoa adoptante</h2>

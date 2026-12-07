@@ -8,11 +8,11 @@
     {% include "animais/_motivos.html" with motivos=avaliado.motivos %}
   </div>
   {% if avaliado.porcentaxe is not None %}
-    <p class="porcentaxe" aria-label="{{ avaliado.porcentaxe }} % de compatibilidade">{{ avaliado.porcentaxe }}%</p>
+    <p class="porcentaxe"><span aria-hidden="true">{{ avaliado.porcentaxe }}%</span><span class="so-lectores">{{ avaliado.porcentaxe }} % de compatibilidade</span></p>
   {% endif %}
   <div class="resultado__accions">
     {% include "animais/_boton_adoptar.html" %}
-    <a class="boton boton--contorno boton--pequeno" href="{% url 'animais:ficha' can.pk %}">Ver ficha</a>
+    <a class="boton boton--contorno boton--pequeno" href="{% url 'animais:ficha' can.pk %}">Ver ficha<span class="so-lectores"> de {{ can.nome }}</span></a>
   </div>
 </li>
 {% endwith %}

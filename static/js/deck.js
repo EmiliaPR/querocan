@@ -9,7 +9,9 @@
  *
  * Accesibilidade: cada xesto ten o seu botón e o seu atallo de teclado (← → ↑ Z).
  * Xestos, botóns e teclado chaman todos á mesma función, decidir(), así que nunca
- * se comportan de xeito distinto.
+ * se comportan de xeito distinto. Os atallos só funcionan co foco dentro do deck
+ * (na tarxeta ou nos seus botóns): así as frechas seguen servindo para o resto da
+ * páxina e non se envía unha solicitude por premer → nunha ligazón (WCAG 2.1.4).
  *
  * O deck non sabe nada do servidor: recibe tres funcións (cargar, decidir e desfacer)
  * que devolven promesas. Así pódese probar con datos falsos (proba_deck.html) e usar
@@ -96,12 +98,13 @@ export class Deck {
       }
       this.cola.shift();
       this.historial.push({ can, decision });
-      this.#anunciar(
-        decision === DECISION.GUSTAME
-          ? `Gústache ${can.nome}. Enviamos a solicitude á protectora.`
-          : `Descartaches a ${can.nome}.`
-      );
       if (this.cola.length < MINIMO_ANTES_DE_CARGAR) await this.#cargarMais();
+      const seguinte = this.actual ? ` Agora: ${this.actual.nome}, ${this.actual.idade}.` : " Non quedan máis cans.";
+      this.#anunciar(
+        (decision === DECISION.GUSTAME
+          ? `Gústache ${can.nome}. Enviamos a solicitude á protectora.`
+          : `Descartaches a ${can.nome}.`) + seguinte
+      );
     } catch (erro) {
       console.error(erro);
       this.#anunciar("Non se puido gardar a decisión. Téntao de novo.");
@@ -140,6 +143,8 @@ export class Deck {
   // -----------------------------------------------------------------------------------
 
   #debuxar({ entrada = false } = {}) {
+    // Se o foco estaba na tarxeta, ao substituíla pasa á nova (senón perderíase)
+    const focoNaPila = this.pila.contains(document.activeElement);
     this.pila.replaceChildren();
     const visibles = this.cola.slice(0, TARXETAS_VISIBLES);
     // Debuxámolas ao revés para que a primeira quede enriba no DOM
@@ -161,10 +166,18 @@ export class Deck {
 
     const quedanCans = this.cola.length > 0;
     this.baleiro.hidden = quedanCans;
+    let focoPerdido = focoNaPila;
     this.raiz.querySelectorAll("[data-deck-accion]").forEach((boton) => {
       const accion = boton.dataset.deckAccion;
-      boton.disabled = accion === "desfacer" ? this.historial.length === 0 : !quedanCans;
+      const desactivado = accion === "desfacer" ? this.historial.length === 0 : !quedanCans;
+      if (desactivado && boton === document.activeElement) focoPerdido = true;
+      boton.disabled = desactivado;
     });
+    if (focoPerdido) {
+      // A tarxeta nova, ou o aviso de «Non quedan máis cans» se xa non hai
+      const destino = tarxeta ?? this.baleiro.querySelector("h2");
+      destino?.focus({ preventScroll: true });
+    }
     this.accions.aoCambiar(this.actual);
   }
 
@@ -179,6 +192,7 @@ export class Deck {
       tarxeta.inert = true;
     } else {
       tarxeta.setAttribute("aria-label", `${can.nome}, ${can.idade}`);
+      tarxeta.tabIndex = 0;
     }
 
     const foto = can.foto
@@ -186,7 +200,7 @@ export class Deck {
       : `<div class="tarxeta-deck__foto foto-baleira">Sen foto</div>`;
     const porcentaxe =
       can.porcentaxe != null
-        ? `<p class="tarxeta-deck__porcentaxe" aria-label="${can.porcentaxe} % de compatibilidade">${can.porcentaxe}%</p>`
+        ? `<p class="tarxeta-deck__porcentaxe"><span aria-hidden="true">${can.porcentaxe}%</span><span class="so-lectores">${can.porcentaxe} % de compatibilidade</span></p>`
         : "";
     const motivos = (can.motivos ?? [])
       .map(
@@ -303,9 +317,9 @@ export class Deck {
   }
 
   #enlazarTeclado() {
-    document.addEventListener("keydown", (evento) => {
+    this.raiz.addEventListener("keydown", (evento) => {
       // Non interferimos cando se escribe nun campo nin con atallos do navegador
-      if (evento.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (evento.target.closest("input, textarea, select, [contenteditable], a")) return;
       if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
       const accions = {
         ArrowRight: () => this.decidir(DECISION.GUSTAME),

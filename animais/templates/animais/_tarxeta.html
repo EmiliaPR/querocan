@@ -4,7 +4,7 @@
   <a href="{% url 'animais:ficha' can.pk %}" class="tarxeta-can__foto-ligazon" tabindex="-1" aria-hidden="true">
     {% if foto %}<img class="tarxeta-can__foto" src="{{ foto.imaxe.url }}" alt="" loading="lazy">{% else %}<div class="tarxeta-can__foto foto-baleira">Sen foto</div>{% endif %}
   </a>
-  {% if avaliado.porcentaxe is not None %}<p class="porcentaxe porcentaxe--sobre-foto" aria-label="{{ avaliado.porcentaxe }} % de compatibilidade">{{ avaliado.porcentaxe }}%</p>{% endif %}
+  {% if avaliado.porcentaxe is not None %}<p class="porcentaxe porcentaxe--sobre-foto"><span aria-hidden="true">{{ avaliado.porcentaxe }}%</span><span class="so-lectores">{{ avaliado.porcentaxe }} % de compatibilidade</span></p>{% endif %}
   <div class="tarxeta__corpo">
     <h3 class="tarxeta-can__nome"><a href="{% url 'animais:ficha' can.pk %}">{{ can.nome }}, {{ can.idade_texto }}</a></h3>
     <p class="texto-secundario tarxeta-can__lugar">{% if avaliado.distancia_texto %}A {{ avaliado.distancia_texto }} · {% endif %}{{ can.protectora.nome }}</p>

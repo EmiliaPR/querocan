@@ -31,7 +31,7 @@
   align-items: center; justify-content: center;
 }
 
-.banda-test { background: var(--borgona); color: var(--crema); }
+.banda-test { background: var(--borgona); color: var(--crema); --cor-foco: var(--crema); }
 .banda-test__dentro {
   padding-block: var(--esp-7); display: flex; flex-wrap: wrap; align-items: center;
   justify-content: space-between; gap: var(--esp-6);
@@ -41,9 +41,10 @@
 .etiqueta--banda { background: var(--rosa); color: var(--vino-profundo); }
 .boton--crema { background: var(--crema); color: var(--borgona); align-self: flex-start; }
 
-.testemunos { display: grid; gap: var(--esp-5); }
+.testemunos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-5); }
 @media (min-width: 900px) { .testemunos { grid-template-columns: repeat(2, 1fr); } }
-.testemuno { display: flex; gap: var(--esp-4); padding: var(--esp-4); align-items: center; }
+.testemuno { display: flex; flex-wrap: wrap; gap: var(--esp-4); padding: var(--esp-4); align-items: center; }
+.testemuno > div { flex: 1 1 12rem; min-width: 0; }
 .testemuno__foto { width: 120px; height: 120px; border-radius: var(--raio-m); flex: none; object-fit: cover; }
 .testemuno blockquote { margin: 0; }
 .testemuno figcaption { font-size: var(--tam-s); font-weight: 700; color: var(--rubi); margin-top: var(--esp-2); }
