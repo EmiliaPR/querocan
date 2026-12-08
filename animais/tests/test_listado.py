@@ -167,5 +167,5 @@ def test_cans_xa_solicitados_non_ofrecen_adoptar(client, adoptante_con_perfil, c
     estados.crear_solicitude(adoptante_con_perfil, can)
     client.force_login(adoptante_con_perfil)
     html = client.get(reverse("animais:listado")).content.decode()
-    assert ">Solicitado<span class=\"so-lectores\">: Solicitado</span></a>" in html
+    assert '>Solicitado<span class="so-lectores">: Solicitado</span></a>' in html
     assert reverse("adopcions:solicitar", args=[can.pk]) not in html

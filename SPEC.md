@@ -234,6 +234,7 @@ Toda mudanza de estado dunha solicitude (e do can asociado) pasa por este módul
 Así as regras do fluxo (match, checklist, contrato, caducidade) están nun único sitio
 e as vistas limítanse a chamar a estas funcións.
 """
+
 from django.db import transaction
 
 from animais.models import Can
