@@ -124,6 +124,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 
+# Clave para cifrar os datos sensibles (querocan/cifrado.py). Se está baleira,
+# derívase da SECRET_KEY.
+CLAVE_CIFRADO = _env("DJANGO_CLAVE_CIFRADO")
+
 # Enderezo público da web (para as ligazóns dos correos)
 SITIO_URL = _env("SITIO_URL", "http://localhost:8000")
 

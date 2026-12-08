@@ -8,6 +8,8 @@ adopcions/estados.py. Alí están todas as regras do fluxo nun único sitio.
 from django.conf import settings
 from django.db import models
 
+from querocan.cifrado import CampoCifrado
+
 
 class Solicitude(models.Model):
     """Unha persoa quere adoptar un can (deslizou á dereita ou premeu «Adoptar»)."""
@@ -156,12 +158,14 @@ class AceptacionContrato(models.Model):
 
     solicitude = models.OneToOneField(Solicitude, on_delete=models.PROTECT, related_name="contrato")
     modelo = models.ForeignKey(ModeloContrato, on_delete=models.PROTECT, related_name="aceptacions")
-    texto_final = models.TextField("texto aceptado")
+    # O texto final, o NIF, o enderezo e o teléfono gárdanse cifrados (querocan/cifrado.py).
+    # O texto vai cifrado porque tamén leva eses datos. O hash calcúlase sobre o texto en claro.
+    texto_final = CampoCifrado("texto aceptado")
     hash_sha256 = models.CharField("hash SHA-256", max_length=64)
     nome = models.CharField("nome e apelidos", max_length=150)
-    nif = models.CharField("NIF/NIE", max_length=9)
-    enderezo = models.CharField("enderezo", max_length=250)
-    telefono = models.CharField("teléfono", max_length=20)
+    nif = CampoCifrado("NIF/NIE")
+    enderezo = CampoCifrado("enderezo")
+    telefono = CampoCifrado("teléfono")
     email = models.EmailField("correo electrónico")
     data = models.DateTimeField("data de aceptación", auto_now_add=True)
     ip = models.GenericIPAddressField("IP", null=True, blank=True)

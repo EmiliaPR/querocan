@@ -9,6 +9,7 @@ from datetime import timedelta
 
 import pytest
 from django.core.management import call_command
+from django.db import connection
 from django.urls import reverse
 from django.utils import timezone
 
@@ -23,6 +24,7 @@ from adopcions.models import (
 )
 from animais.models import Can
 from conftest import CONTRASINAL
+from querocan.cifrado import descifrar
 
 pytestmark = pytest.mark.django_db
 
@@ -240,6 +242,27 @@ def test_aceptar_contrato_completa_a_adopcion_e_garda_o_hash(client, aceptada, d
     # Volver ao contrato leva á páxina de parabéns
     assert client.get(reverse("adopcions:contrato", args=[aceptada.pk])).url == resposta.url
     assert "Parabéns!" in client.get(resposta.url).content.decode()
+
+
+def test_os_datos_sensibles_do_contrato_gardanse_cifrados(client, aceptada, datos_adopcion):
+    estados.completar_checklist(aceptada, aceptada.adoptante)
+    client.force_login(aceptada.adoptante)
+    client.post(reverse("adopcions:contrato", args=[aceptada.pk]), DATOS_CONTRATO)
+    aceptacion = AceptacionContrato.objects.get()
+    # Na táboa, tal e como a vería alguén con acceso directo á base de datos
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT texto_final, nif, enderezo, telefono, nome FROM adopcions_aceptacioncontrato"
+        )
+        texto, nif, enderezo, telefono, nome = cursor.fetchone()
+    assert "12345678Z" not in texto
+    assert nif != "12345678Z" and descifrar(nif) == "12345678Z"
+    assert "Príncipe" not in enderezo
+    assert telefono != "600111222"
+    assert nome == "Uxía Rivas"  # o nome non é un dato sensible: vai en claro
+    # Descifrado, o texto da táboa segue coincidindo co hash gardado
+    assert descifrar(texto) == aceptacion.texto_final
+    assert aceptacion.hash_sha256 == hashlib.sha256(descifrar(texto).encode()).hexdigest()
 
 
 def test_contrato_con_nif_incorrecto(client, aceptada, datos_adopcion):

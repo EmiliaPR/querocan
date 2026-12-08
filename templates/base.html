@@ -17,6 +17,18 @@
   {% include "componentes/logo_simbolo.html" %}
   <a class="saltar-contido boton boton--primario" href="#contido">Ir ao contido</a>
 
+  {# Aviso de cookies: desaparece cando o servidor recibe a cookie «querocan_aviso_cookies» #}
+  {% if amosar_aviso_cookies %}
+    <aside class="aviso-cookies" aria-label="Aviso de cookies">
+      <form class="contedor aviso-cookies__dentro" method="post" action="{% url 'aceptar_aviso_cookies' %}">
+        {% csrf_token %}
+        <input type="hidden" name="volver" value="{{ request.get_full_path }}">
+        <p>Usamos só cookies técnicas, necesarias para que a web funcione. <a href="{% url 'contido:privacidade' %}#cookies">Máis información</a>.</p>
+        <button class="boton boton--secundario" type="submit">Entendido</button>
+      </form>
+    </aside>
+  {% endif %}
+
   {% block cabeceira %}{% include "componentes/cabeceira.html" %}{% endblock %}
 
   {% if messages %}
