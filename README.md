@@ -14,6 +14,10 @@ traballo en [`docs/plan.md`](docs/plan.md). O modelo relacional da base de datos
 [`docs/modelo-relacional.md`](docs/modelo-relacional.md). A orixe da idea e as decisións de deseño están en
 [`docs/ideas/querocan.md`](docs/ideas/querocan.md).
 
+Os cambios feitos despois da entrega intermedia (29/10/2026) resúmense en
+[`docs/cambios-entrega-final.md`](docs/cambios-entrega-final.md). Para publicar a demo nun
+servidor propio, consulta [`docs/despregue-vps.md`](docs/despregue-vps.md).
+
 ---
 
 ## Arrancar o proxecto
@@ -147,7 +151,8 @@ contido/          landing, Finais felices, manual, enlaces, protectoras, privaci
 xestion/          panel do superadmin: protectoras, usuarios, funil e contido editable
 templates/        base.html e compoñentes compartidos
 static/           css (tokens.css = cores e tipografía), js, fontes e vendor (Chart.js)
-docs/             idea, plan, modelo relacional, probas manuais e referencias de deseño
+docs/             idea, plan, modelo relacional, cambios da entrega final, despregue nun VPS,
+                  probas manuais e referencias de deseño
 ```
 
 ---
