@@ -10,7 +10,8 @@ esquerda («Non é para min»). Se a protectora tamén di que si (*match*), a pe
 un compromiso de responsabilidade e acepta o contrato de adopción en liña.
 
 Proxecto académico. A especificación completa está en [`SPEC.md`](SPEC.md) e o plan de
-traballo en [`docs/plan.md`](docs/plan.md). A orixe da idea e as decisións de deseño están en
+traballo en [`docs/plan.md`](docs/plan.md). O modelo relacional da base de datos está en
+[`docs/modelo-relacional.md`](docs/modelo-relacional.md). A orixe da idea e as decisións de deseño están en
 [`docs/ideas/querocan.md`](docs/ideas/querocan.md).
 
 ---
@@ -146,7 +147,7 @@ contido/          landing, Finais felices, manual, enlaces, protectoras, privaci
 xestion/          panel do superadmin: protectoras, usuarios, funil e contido editable
 templates/        base.html e compoñentes compartidos
 static/           css (tokens.css = cores e tipografía), js, fontes e vendor (Chart.js)
-docs/             idea, plan, probas manuais e referencias de deseño
+docs/             idea, plan, modelo relacional, probas manuais e referencias de deseño
 ```
 
 ---
