@@ -27,7 +27,14 @@ Todo corre en Docker. Desde fóra só están abertos os portos 22 (SSH), 80 e 44
   dig +short querocan.exemplo.gal
   ```
 
-Nesta guía úsase `querocan.exemplo.gal` e o usuario `querocan`. Cámbiaos polos teus.
+  **Subdominio gratuíto con No-IP** (por exemplo `querocan.ddns.net`): crea unha conta en
+  noip.com e vai a *Dynamic DNS → Hostnames → Create Hostname*. Escribe o nome, escolle o
+  dominio (`ddns.net`) e pon a IP do VPS. **Na conta gratuíta hai que confirmar o nome
+  cada 30 días** (chega un correo). Se non se confirma, o nome dáse de baixa e a web
+  deixa de verse. Pon un recordatorio mensual, sobre todo antes da presentación.
+
+Nesta guía úsase `querocan.exemplo.gal` e o usuario `querocan`. Cámbiaos polos teus
+(por exemplo, `querocan.ddns.net`).
 
 ## 1. Primeira entrada e usuario propio
 
