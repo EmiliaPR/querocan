@@ -131,6 +131,7 @@ Fai tres cousas:
 
 - O texto sae dun modelo común con versións (`ModeloContrato`).
 - Ao aceptalo gárdase unha copia exacta e o seu **hash SHA-256** nunha `AceptacionContrato`, que non se pode modificar.
+- O texto final, o NIF, o enderezo e o teléfono gárdanse **cifrados** con Fernet (AES + HMAC) mediante o campo `CampoCifrado` de `querocan/cifrado.py`. A clave sae de `DJANGO_CLAVE_CIFRADO` ou, se non existe, da `SECRET_KEY`. Os contrasinais non se cifran: Django garda só o seu hash PBKDF2.
 - O PDF xérase con WeasyPrint.
 
 ### Mapa de carpetas
