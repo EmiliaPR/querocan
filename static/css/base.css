@@ -158,7 +158,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:not(main):focus-visibl
 /* ---------- Aviso de cookies ---------- */
 .aviso-cookies { background: var(--vino-profundo); color: var(--crema); }
 .aviso-cookies__dentro {
-  max-width: var(--ancho-max); margin: 0 auto; padding: var(--esp-3) var(--esp-4);
+  padding-block: var(--esp-3);
   display: flex; flex-wrap: wrap; gap: var(--esp-3); align-items: center; justify-content: space-between;
 }
 .aviso-cookies p { margin: 0; font-size: var(--tam-s); }

@@ -20,7 +20,7 @@
   {# Aviso de cookies: desaparece cando o servidor recibe a cookie «querocan_aviso_cookies» #}
   {% if amosar_aviso_cookies %}
     <aside class="aviso-cookies" aria-label="Aviso de cookies">
-      <form class="aviso-cookies__dentro" method="post" action="{% url 'aceptar_aviso_cookies' %}">
+      <form class="contedor aviso-cookies__dentro" method="post" action="{% url 'aceptar_aviso_cookies' %}">
         {% csrf_token %}
         <input type="hidden" name="volver" value="{{ request.get_full_path }}">
         <p>Usamos só cookies técnicas, necesarias para que a web funcione. <a href="{% url 'contido:privacidade' %}#cookies">Máis información</a>.</p>
