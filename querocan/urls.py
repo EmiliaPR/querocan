@@ -8,6 +8,7 @@ from . import views
 
 urlpatterns = [
     path("saude/", views.saude, name="saude"),
+    path("cookies/aceptar/", views.aceptar_aviso_cookies, name="aceptar_aviso_cookies"),
     path("", include("contas.urls")),
     path("", include("animais.urls")),
     path("", include("compatibilidade.urls")),
