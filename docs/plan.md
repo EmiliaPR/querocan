@@ -1,5 +1,8 @@
 # Plan de implementación: QueroCan
 
+> **Decisión posterior:** a validación en móbil real substituíuse por probas do swipe en iPad
+> (Safari); os teléfonos quedan fóra do alcance.
+
 > **Estado (2026-10-29):** as 25 tarefas están implementadas e cada fase ten o seu commit.
 > Hai 277 probas e a cobertura é do 98 %. Pendente: validar o swipe en Android e iOS físicos e cun
 > lector de pantalla real (ver `docs/probas-manuais.md`), e despregar nun dominio.
@@ -148,7 +151,7 @@ T5 Prototipo swipe (puro JS) ────────────┤            
 Os xestos e os botóns chaman a `decidir()`. Por agora usa datos falsos nunha páxina de proba, sen backend.
 
 **Aceptación:**
-- [ ] Funciona en Android (Chrome) e en iOS (Safari) reais: o xesto non fai *scroll* da páxina nin zoom.
+- [ ] Funciona en Android (Chrome) e en iOS (Safari) reais: o xesto non fai *scroll* da páxina nin zoom. (feito en iPad; teléfonos fóra do alcance)
 - [ ] Todas as accións poden facerse só co teclado e só cos botóns.
 - [ ] «Desfacer» recupera a última tarxeta.
 
@@ -203,7 +206,7 @@ Os xestos e os botóns chaman a `decidir()`. Por agora usa datos falsos nunha p�
 **Tamaño:** S.
 
 ### Checkpoint 2: riscos principais
-- [ ] O swipe está validado en móbil real.
+- [ ] O swipe está validado en móbil real. (feito en iPad; teléfonos fóra do alcance)
 - [ ] O algoritmo de compatibilidade está cuberto ao 100 %.
 - [ ] Unha protectora validada pode publicar cans con fotos.
 - [ ] **Revisión humana: confirmar os pesos co resultado dos tres perfís.**

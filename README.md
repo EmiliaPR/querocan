@@ -123,7 +123,7 @@ Fai tres cousas:
 - `deck.js` non sabe nada do servidor. Recibe as funcións `cargar`, `decidir` e `desfacer`.
 - Os xestos (Pointer Events), os botóns e o teclado (← → ↑ Z) chaman todos a `decidir()`.
 - `deck-app.js` conéctao coa API JSON (`animais/api.py`), que leva o token CSRF.
-- A páxina `/proba-deck/` usa datos falsos para probar o xesto en móbil (só en desenvolvemento).
+- A páxina `/proba-deck/` usa datos falsos para probar o xesto en dispositivo táctil (tableta). Só en desenvolvemento.
 
 ### 6. Roles e permisos: `contas/`
 
@@ -166,7 +166,7 @@ docs/             idea, plan, modelo relacional, cambios da entrega final, despr
   - permisos por rol, rexistro, test, listado, ficha, API do deck, panel da protectora, checklist, contrato e PDF;
   - funil e contido editable;
   - o **fluxo completo de punta a punta** (`adopcions/tests/test_fluxo.py`).
-- **Manuais:** [`docs/probas-manuais.md`](docs/probas-manuais.md), co swipe en móbil, o teclado, a xeolocalización e Lighthouse.
+- **Manuais:** [`docs/probas-manuais.md`](docs/probas-manuais.md), co swipe en escritorio e iPad, o teclado, a xeolocalización e Lighthouse.
 
 ## Despregue da demo (servidor con dominio)
 

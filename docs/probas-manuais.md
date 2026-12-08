@@ -4,24 +4,26 @@ Comprobacións que non se poden facer con pytest. Anótase a data, o dispositivo
 
 As probas con Chrome automatizado usan o protocolo DevTools: eventos táctiles e de rato reais,
 teclado real e emulación de `prefers-reduced-motion`. Os scripts non forman parte do proxecto.
-Quedan pendentes as comprobacións en dispositivos físicos (⏳).
+O xesto do swipe probouse tamén nun iPad con Safari en outubro de 2026, antes da entrega
+intermedia. A aplicación está pensada para escritorio e tableta: as probas en teléfonos móbiles
+quedan fóra do alcance desta entrega.
 
 ## Deck de swipe
 
 Páxina de proba con datos falsos: `/proba-deck/` (só con `DJANGO_DEBUG=1`). Deck real: `/descubrir/`.
 
-| Comprobación | Chrome (emulación táctil 390×844) | Android real | iOS Safari real |
+| Comprobación | Chrome (emulación táctil 390×844) | iPad (Safari) | Teléfono móbil |
 |---|---|---|---|
-| Deslizar co dedo á dereita → «Gústame», solicitude creada e anuncio para lectores | ✅ 2026-10-29 | ⏳ | ⏳ |
-| Deslizar co dedo á esquerda → «Non é para min» | ✅ 2026-10-29 | ⏳ | ⏳ |
-| Arrastre curto (< 110 px) → a tarxeta volve ao sitio | ✅ 2026-10-29 | ⏳ | ⏳ |
-| O xesto non fai scroll nin zoom da páxina | ✅ 2026-10-29 (scrollY = 0) | ⏳ | ⏳ |
-| Arrastre co rato | ✅ 2026-10-29 | — | — |
-| Teclado: ← → ↑ Z | ✅ 2026-10-29 | — | — |
-| Botóns Desfacer / Non / Gústame / Ver ficha | ✅ 2026-10-29 | ⏳ | ⏳ |
-| Só teclado: Tab ata «Non é para min», marco de foco visible e Intro decide | ✅ 2026-10-29 | — | — |
-| `prefers-reduced-motion: reduce` → decisións sen animación | ✅ 2026-10-29 | ⏳ | ⏳ |
-| Ao acabar os cans: estado baleiro e botóns desactivados | ✅ 2026-10-29 | ⏳ | ⏳ |
+| Deslizar co dedo á dereita → «Gústame», solicitude creada e anuncio para lectores | ✅ 2026-10-29 | ✅ outubro de 2026 | — (fóra do alcance) |
+| Deslizar co dedo á esquerda → «Non é para min» | ✅ 2026-10-29 | ✅ outubro de 2026 | — (fóra do alcance) |
+| Arrastre curto (< 110 px) → a tarxeta volve ao sitio | ✅ 2026-10-29 | ✅ outubro de 2026 | — (fóra do alcance) |
+| O xesto non fai scroll nin zoom da páxina | ✅ 2026-10-29 (scrollY = 0) | ✅ outubro de 2026 | — (fóra do alcance) |
+| Arrastre co rato | ✅ 2026-10-29 | — | — (fóra do alcance) |
+| Teclado: ← → ↑ Z | ✅ 2026-10-29 | — | — (fóra do alcance) |
+| Botóns Desfacer / Non / Gústame / Ver ficha | ✅ 2026-10-29 | — | — (fóra do alcance) |
+| Só teclado: Tab ata «Non é para min», marco de foco visible e Intro decide | ✅ 2026-10-29 | — | — (fóra do alcance) |
+| `prefers-reduced-motion: reduce` → decisións sen animación | ✅ 2026-10-29 | — | — (fóra do alcance) |
+| Ao acabar os cans: estado baleiro e botóns desactivados | ✅ 2026-10-29 | — | — (fóra do alcance) |
 
 ## Test de compatibilidade
 

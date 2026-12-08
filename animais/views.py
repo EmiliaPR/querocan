@@ -88,7 +88,10 @@ def deck(request):
 
 
 def proba_deck(request):
-    """Deck con datos falsos para probar o xesto en móbil real. Só en desenvolvemento."""
+    """Deck con datos falsos para probar o xesto en dispositivo táctil (tableta).
+
+    Só en desenvolvemento.
+    """
     if not settings.DEBUG:
         raise Http404
     return render(request, "animais/proba_deck.html")

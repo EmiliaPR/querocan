@@ -5,7 +5,8 @@ Como podemos conseguir que unha persoa atope o can que encaixa coa súa vida (no
 da galería), e que as protectoras reciban menos solicitudes pero mellores?
 
 ## Recommended Direction
-Plataforma web mobile-first con tres roles (adoptante, protectora, superadmin), en Django + MySQL,
+Aplicación web para escritorio e tableta (CSS mobile-first e responsive) con tres roles
+(adoptante, protectora, superadmin), en Django + MySQL,
 que prioriza un **fluxo de adopción completo e robusto** sobre o puído visual. O adoptante enche
 o seu perfil de condicións cun test (vivenda, horas fóra, nenos, outros animais, experiencia,
 nivel de actividade), que pode facer mesmo antes de crear a conta, e explora fichas a pantalla
@@ -72,7 +73,7 @@ contido (test, contrato, manual).
 - [ ] As protectoras completan as necesidades do can — campos obrigatorios con opción
       "indiferente" explícita; comprobar con alguén alleo que o formulario se entende.
 - [ ] O swipe con pointer events nativos funciona en móbil real — prototipo HTML/JS illado
-      probado en Android e iOS antes de integralo.
+      probado en Android e iOS antes de integralo. (feito en iPad; teléfonos fóra do alcance)
 - [ ] Unha persoa allea entende o código — que alguén de fóra lea models + fluxo de solicitude
       e explique o funcionamento sen axuda.
 
@@ -103,6 +104,8 @@ contido (test, contrato, manual).
   están implementados; traballo futuro
 - Testemuños ligados á adopción — quedan como contido estático xestionado polo superadmin
 - Mapas interactivos — a distancia en km na ficha abonda
+- Teléfonos móbiles — a aplicación está pensada para escritorio e tableta (o swipe táctil
+  próbase nun iPad); as probas e a optimización para teléfonos quedan para unha fase futura
 
 ## Open Questions
 - Data de entrega e tamaño do equipo? (determina se o funil do superadmin e a PDF entran ou se

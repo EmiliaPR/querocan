@@ -1,6 +1,6 @@
 /*
  * Páxina de proba do deck con datos falsos (só en desenvolvemento).
- * Serve para validar o xesto en móbiles reais sen depender do servidor.
+ * Serve para validar o xesto en dispositivo táctil (tableta) sen depender do servidor.
  */
 import { Deck } from "./deck.js";
 

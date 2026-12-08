@@ -6,10 +6,11 @@
 
 ## Objective
 
-QueroCan é unha plataforma web de adopción de cans, *mobile-first*, que xunta protectoras e
-persoas adoptantes. Funciona coma unha app de citas: a persoa adoptante ve unha ficha a pantalla
-completa e desliza á dereita ("Gústame") ou á esquerda ("Non é para min"). As fichas ordénanse
-por **compatibilidade explicable** entre as condicións de vida da persoa e as necesidades do can.
+QueroCan é unha aplicación web de adopción de cans, pensada para escritorio e tableta (CSS
+*mobile-first* e responsive), que xunta protectoras e persoas adoptantes. Funciona coma unha
+app de citas: a persoa adoptante ve unha ficha a pantalla completa e desliza á dereita
+("Gústame") ou á esquerda ("Non é para min"). As fichas ordénanse por **compatibilidade
+explicable** entre as condicións de vida da persoa e as necesidades do can.
 O fluxo complétase dentro da plataforma: solicitude → aceptación da protectora (*match*) →
 checklist de responsabilidade → contrato.
 
@@ -208,7 +209,7 @@ querocan/
 └── docs/
     ├── ideas/querocan.md
     ├── referencias/
-    └── probas-manuais.md      → checklist de probas en móbil real e accesibilidade
+    └── probas-manuais.md      → checklist de probas manuais (swipe en escritorio e iPad) e accesibilidade
 ```
 
 ## Code Style
@@ -270,8 +271,10 @@ function decidir(decision) {
 - Todo o que se fai cun xesto tamén se fai con botóns `<button>` e co teclado (← → ↑ Z).
 - Botóns de funcionalidades non implementadas (Apadriñar, Acollida, favoritos): visibles e accesibles;
   amosan un aviso (`role="status"`) co texto "Esta funcionalidade aínda non está implementada".
-- Deseño responsive: o adoptante prioriza móbil (390 px); o panel da protectora e o do superadmin
-  priorizan escritorio pero non rompen en móbil.
+- Deseño responsive con CSS *mobile-first*: a aplicación está pensada para escritorio e tableta.
+  O swipe funciona con xesto táctil en tableta e con rato, botóns ou teclado en escritorio. Os
+  paneis da protectora e do superadmin priorizan escritorio. Os teléfonos móbiles quedan fóra do
+  alcance desta entrega: as súas probas e a súa optimización quedan para unha fase futura.
 
 ## Testing Strategy
 
@@ -282,7 +285,7 @@ function decidir(decision) {
   devolve 302/403 ao rol incorrecto); fluxo completo swipe → aceptar → checklist → contrato → PDF;
   caducidade con `expirar_solicitudes` e datas simuladas; paso das respostas do test anónimo ao perfil.
 - **Concorrencia:** test de dúas aceptacións sobre o mesmo can (só unha ten éxito).
-- **Manual:** `docs/probas-manuais.md` — swipe en Android e iOS reais, teclado, lector de pantalla,
+- **Manual:** `docs/probas-manuais.md` — swipe en escritorio e en iPad (Safari), teclado, lector de pantalla,
   xeolocalización con permiso aceptado e denegado.
 - **Cobertura mínima global:** 80 % (`pytest --cov`). Os tests corren contra MySQL en Docker, non SQLite.
 
@@ -319,7 +322,7 @@ function decidir(decision) {
    - o superadmin ve a adopción reflectida no funil.
 3. Cos datos da demo, o top 3 de cada un dos 3 perfís contrastados é coherente e os motivos
    explican a orde.
-4. O deck úsase enteiro sen xestos (só botóns ou só teclado) e cos xestos en móbil real.
+4. O deck úsase enteiro sen xestos (só botóns ou só teclado) e cos xestos nunha tableta táctil (iPad).
 5. Cada rol só accede ao seu: probado con tests de permisos.
 6. Unha solicitude aceptada e sen completar caduca aos 7 días e o can volve estar dispoñible.
 7. Os tests pasan, a cobertura é ≥ 80 % e `ruff check` non dá erros.
